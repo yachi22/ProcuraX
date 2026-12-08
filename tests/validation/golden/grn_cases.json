@@ -1,0 +1,495 @@
+{
+  "category": "H_GRN_NON_MONETARY",
+  "scenarios": [
+    {
+      "scenario_id": "GOLD-GRN-001",
+      "name": "Clean COMPLETED GRN with zero rejected quantity (G4)",
+      "category": "H_GRN_NON_MONETARY",
+      "explanation": "received=10, accepted=10, rejected=0, COMPLETED -> GRN-QTY-001=VALID, GRN-REJ-001=NOT_APPLICABLE, overall=NOT_APPLICABLE, is_financially_valid=None.",
+      "input": {
+        "document_id": "gold-grn-001",
+        "document_type": "GOODS_RECEIPT_NOTE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "GOODS_RECEIPT_NOTE",
+          "grn_number": "GRN-001",
+          "delivery_date": "2024-03-10",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Steel Bolts",
+              "quantity_received": "10",
+              "quantity_accepted": "10",
+              "quantity_rejected": "0",
+              "quantity_pending_inspection": null,
+              "inspection_status": "COMPLETED",
+              "rejection_reason": null,
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NOT_APPLICABLE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": true,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": false,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": ["FIN-EXT-001", "FIN-PARTIAL-001", "GRN-QTY-001", "GRN-REJ-001"],
+        "executed_rule_ids": ["FIN-EXT-001", "FIN-PARTIAL-001", "GRN-QTY-001", "GRN-REJ-001"],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "GRN-QTY-001": "VALID",
+          "GRN-REJ-001": "NOT_APPLICABLE"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-GRN-002",
+      "name": "COMPLETED GRN with rejected quantity and valid rejection_reason (G3)",
+      "category": "H_GRN_NON_MONETARY",
+      "explanation": "received=10, accepted=7, rejected=3 with reason -> GRN-QTY-001=VALID, GRN-REJ-001=VALID, non_monetary_checks_passed=True, is_financially_valid=None.",
+      "input": {
+        "document_id": "gold-grn-002",
+        "document_type": "GOODS_RECEIPT_NOTE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "GOODS_RECEIPT_NOTE",
+          "grn_number": "GRN-002",
+          "delivery_date": "2024-03-10",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Valve Housing",
+              "quantity_received": "10",
+              "quantity_accepted": "7",
+              "quantity_rejected": "3",
+              "quantity_pending_inspection": null,
+              "inspection_status": "COMPLETED",
+              "rejection_reason": "Pitted flange surfaces",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NOT_APPLICABLE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": true,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": false,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": ["FIN-EXT-001", "FIN-PARTIAL-001", "GRN-QTY-001", "GRN-REJ-001"],
+        "executed_rule_ids": ["FIN-EXT-001", "FIN-PARTIAL-001", "GRN-QTY-001", "GRN-REJ-001"],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "GRN-QTY-001": "VALID",
+          "GRN-REJ-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-GRN-003",
+      "name": "Rejected quantity without rejection_reason fails GRN-REJ-001 (G2)",
+      "category": "H_GRN_NON_MONETARY",
+      "explanation": "rejected=2 with rejection_reason=None -> GRN-REJ-001=INVALID, overall=INVALID, non_monetary_checks_passed=False, is_financially_valid=None.",
+      "input": {
+        "document_id": "gold-grn-003",
+        "document_type": "GOODS_RECEIPT_NOTE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "GOODS_RECEIPT_NOTE",
+          "grn_number": "GRN-003",
+          "delivery_date": "2024-03-10",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Rotor Blade",
+              "quantity_received": "10",
+              "quantity_accepted": "8",
+              "quantity_rejected": "2",
+              "quantity_pending_inspection": null,
+              "inspection_status": "COMPLETED",
+              "rejection_reason": null,
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "INVALID",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": false,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": ["FIN-EXT-001", "FIN-PARTIAL-001", "GRN-QTY-001", "GRN-REJ-001"],
+        "executed_rule_ids": ["FIN-EXT-001", "FIN-PARTIAL-001", "GRN-QTY-001", "GRN-REJ-001"],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "GRN-QTY-001": "VALID",
+          "GRN-REJ-001": "INVALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-GRN-004",
+      "name": "Invalid quantity conservation accepted + rejected > received (G5)",
+      "category": "H_GRN_NON_MONETARY",
+      "explanation": "received=10, accepted=7, rejected=5 (sum=12 > 10) -> GRN-QTY-001=INVALID, non_monetary_checks_passed=False, is_financially_valid=None.",
+      "input": {
+        "document_id": "gold-grn-004",
+        "document_type": "GOODS_RECEIPT_NOTE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "model_construct",
+        "document": {
+          "document_type": "GOODS_RECEIPT_NOTE",
+          "grn_number": "GRN-004",
+          "delivery_date": "2024-03-10",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Conduit",
+              "quantity_received": "10",
+              "quantity_accepted": "7",
+              "quantity_rejected": "5",
+              "quantity_pending_inspection": null,
+              "inspection_status": "COMPLETED",
+              "rejection_reason": "Cracked seams",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "INVALID",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": false,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": ["FIN-EXT-001", "FIN-PARTIAL-001", "GRN-QTY-001", "GRN-REJ-001"],
+        "executed_rule_ids": ["FIN-EXT-001", "FIN-PARTIAL-001", "GRN-QTY-001", "GRN-REJ-001"],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "GRN-QTY-001": "INVALID",
+          "GRN-REJ-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-GRN-005",
+      "name": "Valid PARTIAL inspection GRN preserves exact pending conservation",
+      "category": "H_GRN_NON_MONETARY",
+      "explanation": "received=20, accepted=12, rejected=2 (with reason), pending=6, PARTIAL -> GRN-QTY-001=VALID, GRN-REJ-001=VALID, overall=NOT_APPLICABLE.",
+      "input": {
+        "document_id": "gold-grn-005",
+        "document_type": "GOODS_RECEIPT_NOTE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "GOODS_RECEIPT_NOTE",
+          "grn_number": "GRN-005",
+          "delivery_date": "2024-03-10",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Drive Belt",
+              "quantity_received": "20",
+              "quantity_accepted": "12",
+              "quantity_rejected": "2",
+              "quantity_pending_inspection": "6",
+              "inspection_status": "PARTIAL",
+              "rejection_reason": "Torn packaging",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NOT_APPLICABLE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": true,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": false,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": ["FIN-EXT-001", "FIN-PARTIAL-001", "GRN-QTY-001", "GRN-REJ-001"],
+        "executed_rule_ids": ["FIN-EXT-001", "FIN-PARTIAL-001", "GRN-QTY-001", "GRN-REJ-001"],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "GRN-QTY-001": "VALID",
+          "GRN-REJ-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-GRN-006",
+      "name": "Valid PENDING inspection GRN with operational review toggle",
+      "category": "H_GRN_NON_MONETARY",
+      "explanation": "PENDING inspection (received=15, pending=15) passes cleanly; ApprovalPolicy.require_human_review_for_grn=True sets requires_human_review=True without changing NOT_APPLICABLE.",
+      "input": {
+        "document_id": "gold-grn-006",
+        "document_type": "GOODS_RECEIPT_NOTE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "GOODS_RECEIPT_NOTE",
+          "grn_number": "GRN-006",
+          "delivery_date": "2024-03-10",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Relay Box",
+              "quantity_received": "15",
+              "quantity_accepted": null,
+              "quantity_rejected": null,
+              "quantity_pending_inspection": "15",
+              "inspection_status": "PENDING",
+              "rejection_reason": null,
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-GRN-REVIEW",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NOT_APPLICABLE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": true,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": ["FIN-EXT-001", "FIN-PARTIAL-001", "GRN-QTY-001", "GRN-REJ-001"],
+        "executed_rule_ids": ["FIN-EXT-001", "FIN-PARTIAL-001", "GRN-QTY-001", "GRN-REJ-001"],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "GRN-QTY-001": "VALID",
+          "GRN-REJ-001": "NOT_APPLICABLE"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-GRN-007",
+      "name": "COMPLETED GRN missing accepted/rejected counts yields insufficient evidence (G6)",
+      "category": "H_GRN_NON_MONETARY",
+      "explanation": "COMPLETED status with quantity_accepted=None and quantity_rejected=None fails completeness -> NEEDS_REVIEW_INCOMPLETE, non_monetary_checks_passed=None, is_financially_valid=None.",
+      "input": {
+        "document_id": "gold-grn-007",
+        "document_type": "GOODS_RECEIPT_NOTE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "model_construct",
+        "document": {
+          "document_type": "GOODS_RECEIPT_NOTE",
+          "grn_number": "GRN-007",
+          "delivery_date": "2024-03-10",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Valve Gasket",
+              "quantity_received": "10",
+              "quantity_accepted": null,
+              "quantity_rejected": null,
+              "quantity_pending_inspection": null,
+              "inspection_status": "COMPLETED",
+              "rejection_reason": null,
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NEEDS_REVIEW_INCOMPLETE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": ["FIN-EXT-001", "FIN-PARTIAL-001", "GRN-QTY-001", "GRN-REJ-001"],
+        "executed_rule_ids": ["FIN-EXT-001", "FIN-PARTIAL-001", "GRN-QTY-001", "GRN-REJ-001"],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "GRN-QTY-001": "INSUFFICIENT_EVIDENCE",
+          "GRN-REJ-001": "NOT_APPLICABLE"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-GRN-008",
+      "name": "Partial extraction clean GRN requires review (G1)",
+      "category": "H_GRN_NON_MONETARY",
+      "explanation": "is_partial_extraction=True triggers FIN-PARTIAL-001=INSUFFICIENT_EVIDENCE; retained line passes GRN checks -> NEEDS_REVIEW_INCOMPLETE, non_monetary_checks_passed=None, is_financially_valid=None.",
+      "input": {
+        "document_id": "gold-grn-008",
+        "document_type": "GOODS_RECEIPT_NOTE",
+        "is_successful": true,
+        "is_partial_extraction": true,
+        "omitted_pages": [2],
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "GOODS_RECEIPT_NOTE",
+          "grn_number": "GRN-008",
+          "delivery_date": "2024-03-10",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Steel Flange",
+              "quantity_received": "10",
+              "quantity_accepted": "10",
+              "quantity_rejected": "0",
+              "quantity_pending_inspection": null,
+              "inspection_status": "COMPLETED",
+              "rejection_reason": null,
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NEEDS_REVIEW_INCOMPLETE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": ["FIN-EXT-001", "FIN-PARTIAL-001", "GRN-QTY-001", "GRN-REJ-001"],
+        "executed_rule_ids": ["FIN-EXT-001", "FIN-PARTIAL-001", "GRN-QTY-001", "GRN-REJ-001"],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-PARTIAL-001": "INSUFFICIENT_EVIDENCE",
+          "GRN-QTY-001": "VALID",
+          "GRN-REJ-001": "NOT_APPLICABLE"
+        }
+      }
+    }
+  ]
+}

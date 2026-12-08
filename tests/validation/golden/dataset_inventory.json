@@ -1,0 +1,188 @@
+{
+  "dataset_id": "procurax-financial-validation-golden",
+  "version": "1.0.0",
+  "total_scenarios": 66,
+  "counts_by_category": {
+    "A_BASIC_FINANCIAL": 6,
+    "B_INVALID_FINANCIAL": 6,
+    "C_DISCOUNT_VALIDATION": 10,
+    "D_TAX_VALIDATION": 11,
+    "E_ROUNDING_PRECISION": 7,
+    "F_INCOMPLETE_EVIDENCE": 7,
+    "G_PROVENANCE_TRUST": 6,
+    "H_GRN_NON_MONETARY": 8,
+    "I_APPROVAL_SEPARATION": 5
+  },
+  "counts_by_overall_status": {
+    "INVALID": 22,
+    "NEEDS_REVIEW_INCOMPLETE": 18,
+    "NOT_APPLICABLE": 4,
+    "VALID": 22
+  },
+  "counts_by_is_financially_valid": {
+    "False": 20,
+    "None": 24,
+    "True": 22
+  },
+  "counts_by_document_type": {
+    "GOODS_RECEIPT_NOTE": 8,
+    "INVOICE": 35,
+    "PURCHASE_ORDER": 21,
+    "QUOTATION": 2
+  },
+  "counts_by_tax_mode": {
+    "GROSS_INCLUDES_TAX": 7,
+    "NET_EXCLUDES_TAX": 59
+  },
+  "required_rule_ids_represented": [
+    "FIN-CUR-001",
+    "FIN-DATE-001",
+    "FIN-DISC-CTX-001",
+    "FIN-DISC-HDR-001",
+    "FIN-DISC-LINE-001",
+    "FIN-EXT-001",
+    "FIN-HDR-001",
+    "FIN-LINE-001",
+    "FIN-LTAX-001",
+    "FIN-NEG-001",
+    "FIN-PARTIAL-001",
+    "FIN-PROV-001",
+    "FIN-SUB-001",
+    "FIN-TAX-001",
+    "FIN-TAX-CTX-001",
+    "FIN-TOL-001",
+    "GRN-QTY-001",
+    "GRN-REJ-001"
+  ],
+  "executed_rule_ids_represented": [
+    "FIN-CUR-001",
+    "FIN-DATE-001",
+    "FIN-DISC-CTX-001",
+    "FIN-DISC-HDR-001",
+    "FIN-DISC-LINE-001",
+    "FIN-EXT-001",
+    "FIN-HDR-001",
+    "FIN-LINE-001",
+    "FIN-LTAX-001",
+    "FIN-NEG-001",
+    "FIN-PARTIAL-001",
+    "FIN-PROV-001",
+    "FIN-SUB-001",
+    "FIN-TAX-001",
+    "FIN-TAX-CTX-001",
+    "FIN-TOL-001",
+    "GRN-QTY-001",
+    "GRN-REJ-001"
+  ],
+  "skipped_rule_ids_represented": [
+    "FIN-CUR-001",
+    "FIN-DISC-HDR-001",
+    "FIN-DISC-LINE-001",
+    "FIN-HDR-001",
+    "FIN-LINE-001",
+    "FIN-LTAX-001",
+    "FIN-NEG-001",
+    "FIN-PARTIAL-001",
+    "FIN-SUB-001",
+    "FIN-TAX-001",
+    "FIN-TOL-001"
+  ],
+  "rule_statuses_explicitly_tested": {
+    "FIN-COVERAGE-001": [
+      "INSUFFICIENT_EVIDENCE",
+      "VALID"
+    ],
+    "FIN-CUR-001": [
+      "INSUFFICIENT_EVIDENCE",
+      "VALID"
+    ],
+    "FIN-DATE-001": [
+      "INVALID",
+      "VALID"
+    ],
+    "FIN-DISC-CTX-001": [
+      "INVALID",
+      "VALID"
+    ],
+    "FIN-DISC-HDR-001": [
+      "INSUFFICIENT_EVIDENCE",
+      "INVALID",
+      "VALID"
+    ],
+    "FIN-DISC-LINE-001": [
+      "INSUFFICIENT_EVIDENCE",
+      "INVALID",
+      "VALID"
+    ],
+    "FIN-EXT-001": [
+      "INSUFFICIENT_EVIDENCE",
+      "VALID"
+    ],
+    "FIN-HDR-001": [
+      "INSUFFICIENT_EVIDENCE",
+      "INVALID",
+      "SKIPPED",
+      "VALID"
+    ],
+    "FIN-LINE-001": [
+      "INSUFFICIENT_EVIDENCE",
+      "INVALID",
+      "SKIPPED",
+      "VALID"
+    ],
+    "FIN-LTAX-001": [
+      "INSUFFICIENT_EVIDENCE",
+      "INVALID",
+      "NOT_APPLICABLE",
+      "VALID"
+    ],
+    "FIN-NEG-001": [
+      "INVALID",
+      "VALID"
+    ],
+    "FIN-PARTIAL-001": [
+      "INSUFFICIENT_EVIDENCE",
+      "SKIPPED",
+      "VALID"
+    ],
+    "FIN-PROV-001": [
+      "INSUFFICIENT_EVIDENCE",
+      "VALID"
+    ],
+    "FIN-SUB-001": [
+      "INSUFFICIENT_EVIDENCE",
+      "INVALID",
+      "SKIPPED",
+      "VALID"
+    ],
+    "FIN-TAX-001": [
+      "INSUFFICIENT_EVIDENCE",
+      "INVALID",
+      "VALID"
+    ],
+    "FIN-TAX-CTX-001": [
+      "INVALID",
+      "VALID"
+    ],
+    "FIN-TOL-001": [
+      "INSUFFICIENT_EVIDENCE",
+      "VALID"
+    ],
+    "GRN-QTY-001": [
+      "INSUFFICIENT_EVIDENCE",
+      "INVALID",
+      "VALID"
+    ],
+    "GRN-REJ-001": [
+      "INVALID",
+      "NOT_APPLICABLE",
+      "VALID"
+    ]
+  },
+  "coverage_incomplete_scenarios": [
+    "GOLD-ROUND-006",
+    "GOLD-ROUND-007",
+    "GOLD-EVIDENCE-001",
+    "GOLD-EVIDENCE-007"
+  ]
+}

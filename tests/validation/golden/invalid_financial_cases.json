@@ -1,0 +1,468 @@
+{
+  "category": "B_INVALID_FINANCIAL",
+  "scenarios": [
+    {
+      "scenario_id": "GOLD-INV-001",
+      "name": "Purchase order line gross arithmetic overbilled",
+      "category": "B_INVALID_FINANCIAL",
+      "explanation": "4 * 50.00 = 200.00 expected, but extended_total is 210.00 (beyond 0.01 line tolerance).",
+      "input": {
+        "document_id": "gold-inv-001",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-ERR-001",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "Faulty Co",
+          "currency": "USD",
+          "subtotal_amount": "210.00",
+          "tax_amount": "21.00",
+          "grand_total_amount": "231.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Motor Shaft",
+              "quantity_ordered": "4",
+              "unit_price": "50.00",
+              "extended_total": "210.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "INVALID",
+        "is_financially_valid": false,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-LINE-001": "INVALID",
+          "FIN-SUB-001": "VALID",
+          "FIN-TAX-001": "VALID",
+          "FIN-HDR-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-INV-002",
+      "name": "Invoice header subtotal does not equal sum of line extended totals",
+      "category": "B_INVALID_FINANCIAL",
+      "explanation": "Line total sum is 100.00 + 50.00 = 150.00, while subtotal_amount claims 160.00 (beyond 0.02 header tolerance).",
+      "input": {
+        "document_id": "gold-inv-002",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-ERR-002",
+          "invoice_date": "2024-03-01",
+          "due_date": null,
+          "supplier_legal_name": "Faulty Co",
+          "currency": "USD",
+          "subtotal_amount": "160.00",
+          "tax_amount": "15.00",
+          "discount_amount": "0.00",
+          "grand_total_amount": "175.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Gasket",
+              "quantity": "10",
+              "unit_price": "10.00",
+              "discount_amount": "0.00",
+              "tax_rate": "0.10",
+              "tax_amount": "10.00",
+              "extended_total": "100.00",
+              "provenance": {}
+            },
+            {
+              "line_number": 2,
+              "description": "O-Ring",
+              "quantity": "5",
+              "unit_price": "10.00",
+              "discount_amount": "0.00",
+              "tax_rate": "0.10",
+              "tax_amount": "5.00",
+              "extended_total": "50.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "INVALID",
+        "is_financially_valid": false,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-LINE-001": "VALID",
+          "FIN-SUB-001": "INVALID",
+          "FIN-TAX-001": "VALID",
+          "FIN-HDR-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-INV-003",
+      "name": "Header grand total arithmetically inconsistent with subtotal and tax",
+      "category": "B_INVALID_FINANCIAL",
+      "explanation": "100.00 - 0.00 + 10.00 = 110.00 expected, but grand_total_amount states 120.00.",
+      "input": {
+        "document_id": "gold-inv-003",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-ERR-003",
+          "invoice_date": "2024-03-01",
+          "due_date": null,
+          "supplier_legal_name": "Faulty Co",
+          "currency": "USD",
+          "subtotal_amount": "100.00",
+          "tax_amount": "10.00",
+          "discount_amount": "0.00",
+          "grand_total_amount": "120.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Valve",
+              "quantity": "2",
+              "unit_price": "50.00",
+              "discount_amount": "0.00",
+              "tax_rate": "0.10",
+              "tax_amount": "10.00",
+              "extended_total": "100.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "INVALID",
+        "is_financially_valid": false,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-LINE-001": "VALID",
+          "FIN-SUB-001": "VALID",
+          "FIN-TAX-001": "VALID",
+          "FIN-HDR-001": "INVALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-INV-004",
+      "name": "Negative extended_total and grand_total rejected via FIN-NEG-001",
+      "category": "B_INVALID_FINANCIAL",
+      "explanation": "Prohibited negative monetary amounts fail FIN-NEG-001; FIN-LINE-001/FIN-SUB-001/FIN-HDR-001 also fail vs positive 100.00.",
+      "input": {
+        "document_id": "gold-inv-004",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-ERR-004",
+          "invoice_date": "2024-03-01",
+          "due_date": null,
+          "supplier_legal_name": "Negative Supply Co",
+          "currency": "USD",
+          "subtotal_amount": "0.00",
+          "tax_amount": "0.00",
+          "discount_amount": "0.00",
+          "grand_total_amount": "-10.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Credit Line",
+              "quantity": "1",
+              "unit_price": "10.00",
+              "discount_amount": "0.00",
+              "tax_rate": "0.00",
+              "tax_amount": "0.00",
+              "extended_total": "-10.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "INVALID",
+        "is_financially_valid": false,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-NEG-001": "INVALID",
+          "FIN-LINE-001": "INVALID",
+          "FIN-SUB-001": "INVALID",
+          "FIN-HDR-001": "INVALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-INV-005",
+      "name": "Negative header subtotal rejected via model_construct check",
+      "category": "B_INVALID_FINANCIAL",
+      "explanation": "Tests defense-in-depth FIN-NEG-001 when negative subtotal bypasses constructor.",
+      "input": {
+        "document_id": "gold-inv-005",
+        "document_type": "QUOTATION",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "model_construct",
+        "document": {
+          "document_type": "QUOTATION",
+          "quote_number": "QTE-ERR-005",
+          "quote_date": "2024-03-01",
+          "valid_until_date": null,
+          "supplier_legal_name": "Bad Quote Ltd",
+          "currency": "USD",
+          "subtotal_amount": "-50.00",
+          "tax_amount": "0.00",
+          "grand_total_amount": "-50.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Item",
+              "quantity_quoted": "1",
+              "unit_price": "50.00",
+              "extended_total": "50.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "INVALID",
+        "is_financially_valid": false,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-NEG-001": "INVALID",
+          "FIN-SUB-001": "INVALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-INV-006",
+      "name": "Due date precedes invoice date fails chronological check FIN-DATE-001",
+      "category": "B_INVALID_FINANCIAL",
+      "explanation": "All monetary arithmetic balances, but due_date (2024-02-01) < invoice_date (2024-03-01) -> INVALID.",
+      "input": {
+        "document_id": "gold-inv-006",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-ERR-006",
+          "invoice_date": "2024-03-01",
+          "due_date": "2024-02-01",
+          "supplier_legal_name": "Chrono Ltd",
+          "currency": "USD",
+          "subtotal_amount": "100.00",
+          "tax_amount": "10.00",
+          "discount_amount": "0.00",
+          "grand_total_amount": "110.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Filter",
+              "quantity": "2",
+              "unit_price": "50.00",
+              "discount_amount": "0.00",
+              "tax_rate": "0.10",
+              "tax_amount": "10.00",
+              "extended_total": "100.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "INVALID",
+        "is_financially_valid": false,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001", "FIN-DATE-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001", "FIN-DATE-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-DATE-001": "INVALID",
+          "FIN-HDR-001": "VALID"
+        }
+      }
+    }
+  ]
+}

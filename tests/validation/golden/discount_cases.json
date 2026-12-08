@@ -1,0 +1,776 @@
+{
+  "category": "C_DISCOUNT_VALIDATION",
+  "scenarios": [
+    {
+      "scenario_id": "GOLD-DISC-001",
+      "name": "Valid fixed line and header discounts under PRE_HEADER_DISCOUNT",
+      "category": "C_DISCOUNT_VALIDATION",
+      "explanation": "Line: 4*50 - 20 = 180 net, 10% tax = 18.00. Header: subtotal 180 - 10 hdr_disc + 18 tax = 188.00.",
+      "input": {
+        "document_id": "gold-disc-001",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-DISC-001",
+          "invoice_date": "2024-03-01",
+          "due_date": null,
+          "supplier_legal_name": "Discount Supply",
+          "currency": "USD",
+          "subtotal_amount": "180.00",
+          "tax_amount": "18.00",
+          "discount_amount": "10.00",
+          "grand_total_amount": "188.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Servo Drive",
+              "quantity": "4",
+              "unit_price": "50.00",
+              "discount_amount": "20.00",
+              "tax_rate": "0.10",
+              "tax_amount": "18.00",
+              "extended_total": "180.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "PRE_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "VALID",
+        "is_financially_valid": true,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": true,
+        "requires_human_review": false,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-DISC-LINE-001": "VALID",
+          "FIN-DISC-HDR-001": "VALID",
+          "FIN-LINE-001": "VALID",
+          "FIN-HDR-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-DISC-002",
+      "name": "Valid fixed discount representing 15 percent promotional reduction",
+      "category": "C_DISCOUNT_VALIDATION",
+      "explanation": "15% off 200.00 gross = 30.00 discount_amount (domain schema uses Monetary discount_amount); net=170.00, tax 17.00, grand_total=187.00.",
+      "input": {
+        "document_id": "gold-disc-002",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-DISC-002",
+          "invoice_date": "2024-03-01",
+          "due_date": null,
+          "supplier_legal_name": "Promo Partner",
+          "currency": "USD",
+          "subtotal_amount": "170.00",
+          "tax_amount": "17.00",
+          "discount_amount": "0.00",
+          "grand_total_amount": "187.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Sensor Module",
+              "quantity": "2",
+              "unit_price": "100.00",
+              "discount_amount": "30.00",
+              "tax_rate": "0.10",
+              "tax_amount": "17.00",
+              "extended_total": "170.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "VALID",
+        "is_financially_valid": true,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": true,
+        "requires_human_review": false,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-DISC-LINE-001": "VALID",
+          "FIN-LTAX-001": "VALID",
+          "FIN-LINE-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-DISC-003",
+      "name": "Exact 100 percent line discount producing zero derived net at permitted boundary",
+      "category": "C_DISCOUNT_VALIDATION",
+      "explanation": "2 * 50.00 - 100.00 = 0.00 derived net >= 0 (valid boundary); header discount 0.00; tax 0.00.",
+      "input": {
+        "document_id": "gold-disc-003",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-DISC-003",
+          "invoice_date": "2024-03-01",
+          "due_date": null,
+          "supplier_legal_name": "Sample Freebies",
+          "currency": "USD",
+          "subtotal_amount": "0.00",
+          "tax_amount": "0.00",
+          "discount_amount": "0.00",
+          "grand_total_amount": "0.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Promotional Kit",
+              "quantity": "2",
+              "unit_price": "50.00",
+              "discount_amount": "100.00",
+              "tax_rate": "0.00",
+              "tax_amount": "0.00",
+              "extended_total": "0.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "VALID",
+        "is_financially_valid": true,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": true,
+        "requires_human_review": false,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-DISC-LINE-001": "VALID",
+          "FIN-DISC-HDR-001": "VALID",
+          "FIN-LINE-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-DISC-004",
+      "name": "Negative header discount rejected via FIN-NEG-001 and FIN-DISC-HDR-001",
+      "category": "C_DISCOUNT_VALIDATION",
+      "explanation": "Header discount -5.00 violates non-negative discount constraint.",
+      "input": {
+        "document_id": "gold-disc-004",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "model_construct",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-DISC-004",
+          "invoice_date": "2024-03-01",
+          "due_date": null,
+          "supplier_legal_name": "Bad Disc Corp",
+          "currency": "USD",
+          "subtotal_amount": "100.00",
+          "tax_amount": "0.00",
+          "discount_amount": "-5.00",
+          "grand_total_amount": "105.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Bearing",
+              "quantity": "1",
+              "unit_price": "100.00",
+              "discount_amount": "0.00",
+              "tax_rate": "0.00",
+              "tax_amount": "0.00",
+              "extended_total": "100.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "INVALID",
+        "is_financially_valid": false,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-NEG-001": "INVALID",
+          "FIN-DISC-HDR-001": "INVALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-DISC-005",
+      "name": "Line discount exceeds line gross causing negative derived net (D2)",
+      "category": "C_DISCOUNT_VALIDATION",
+      "explanation": "1 * 50.00 - 60.00 = -10.00 negative derived net; discount_amount > quantity*unit_price is INVALID.",
+      "input": {
+        "document_id": "gold-disc-005",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-DISC-005",
+          "invoice_date": "2024-03-01",
+          "due_date": null,
+          "supplier_legal_name": "Bad Disc Corp",
+          "currency": "USD",
+          "subtotal_amount": "0.00",
+          "tax_amount": "0.00",
+          "discount_amount": "0.00",
+          "grand_total_amount": "0.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Valve",
+              "quantity": "1",
+              "unit_price": "50.00",
+              "discount_amount": "60.00",
+              "tax_rate": "0.00",
+              "tax_amount": "0.00",
+              "extended_total": "0.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "INVALID",
+        "is_financially_valid": false,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-DISC-LINE-001": "INVALID",
+          "FIN-LINE-001": "INVALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-DISC-006",
+      "name": "Header discount exceeds applicable subtotal (D3)",
+      "category": "C_DISCOUNT_VALIDATION",
+      "explanation": "Subtotal is 100.00, header discount is 125.00 -> derived post-discount subtotal is -25.00 -> INVALID.",
+      "input": {
+        "document_id": "gold-disc-006",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-DISC-006",
+          "invoice_date": "2024-03-01",
+          "due_date": null,
+          "supplier_legal_name": "Bad Disc Corp",
+          "currency": "USD",
+          "subtotal_amount": "100.00",
+          "tax_amount": "0.00",
+          "discount_amount": "125.00",
+          "grand_total_amount": "0.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Valve",
+              "quantity": "2",
+              "unit_price": "50.00",
+              "discount_amount": "0.00",
+              "tax_rate": "0.00",
+              "tax_amount": "0.00",
+              "extended_total": "100.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "INVALID",
+        "is_financially_valid": false,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-DISC-HDR-001": "INVALID",
+          "FIN-HDR-001": "INVALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-DISC-007",
+      "name": "Missing discount under UNCONFIRMED stays INSUFFICIENT_EVIDENCE",
+      "category": "C_DISCOUNT_VALIDATION",
+      "explanation": "Missing line & header discount_amount is not silently converted to 0 -> NEEDS_REVIEW_INCOMPLETE (is_financially_valid=None).",
+      "input": {
+        "document_id": "gold-disc-007",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-DISC-007",
+          "invoice_date": "2024-03-01",
+          "due_date": null,
+          "supplier_legal_name": "Unconfirmed Corp",
+          "currency": "USD",
+          "subtotal_amount": "100.00",
+          "tax_amount": "10.00",
+          "discount_amount": null,
+          "grand_total_amount": "110.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Gauge",
+              "quantity": "2",
+              "unit_price": "50.00",
+              "discount_amount": null,
+              "tax_rate": "0.10",
+              "tax_amount": "10.00",
+              "extended_total": "100.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NEEDS_REVIEW_INCOMPLETE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-DISC-LINE-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-DISC-HDR-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-LTAX-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-LINE-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-TAX-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-HDR-001": "INSUFFICIENT_EVIDENCE"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-DISC-008",
+      "name": "Tax-aware NET upper bound U1 catches impossible negative discount",
+      "category": "C_DISCOUNT_VALIDATION",
+      "explanation": "Line discount=None, but extended_total 120.00 > 2*50.00 + 0.01 -> impossible negative discount -> INVALID.",
+      "input": {
+        "document_id": "gold-disc-008",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-DISC-008",
+          "invoice_date": "2024-03-01",
+          "due_date": null,
+          "supplier_legal_name": "Upper Bound Ltd",
+          "currency": "USD",
+          "subtotal_amount": "120.00",
+          "tax_amount": "0.00",
+          "discount_amount": "0.00",
+          "grand_total_amount": "120.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Pump",
+              "quantity": "2",
+              "unit_price": "50.00",
+              "discount_amount": null,
+              "tax_rate": "0.00",
+              "tax_amount": "0.00",
+              "extended_total": "120.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "INVALID",
+        "is_financially_valid": false,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-DISC-LINE-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-LINE-001": "INVALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-DISC-009",
+      "name": "Tax-aware GROSS_INCLUDES_TAX upper bound U2 allows tax+gross without false NET failure",
+      "category": "C_DISCOUNT_VALIDATION",
+      "explanation": "Under GROSS_INCLUDES_TAX with discount=None and tax_amount=10.00, ext=110.00 <= 100+10+0.01 (U2 OK -> NEEDS_REVIEW_INCOMPLETE, not false INVALID).",
+      "input": {
+        "document_id": "gold-disc-009",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-DISC-009",
+          "invoice_date": "2024-03-01",
+          "due_date": null,
+          "supplier_legal_name": "Gross Inclusive Ltd",
+          "currency": "USD",
+          "subtotal_amount": "100.00",
+          "tax_amount": "10.00",
+          "discount_amount": "0.00",
+          "grand_total_amount": "110.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Pump",
+              "quantity": "2",
+              "unit_price": "50.00",
+              "discount_amount": null,
+              "tax_rate": null,
+              "tax_amount": "10.00",
+              "extended_total": "110.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "GROSS_INCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NEEDS_REVIEW_INCOMPLETE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-DISC-LINE-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-LINE-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-SUB-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-TAX-001": "VALID",
+          "FIN-HDR-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-DISC-010",
+      "name": "Header upper bound U5 flags grand total exceeding subtotal plus header tax",
+      "category": "C_DISCOUNT_VALIDATION",
+      "explanation": "Header discount=None, subtotal=100, tax=10, grand_total=118.00 > 110.02 (U5 -> INVALID).",
+      "input": {
+        "document_id": "gold-disc-010",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-DISC-010",
+          "invoice_date": "2024-03-01",
+          "due_date": null,
+          "supplier_legal_name": "Overcharge Co",
+          "currency": "USD",
+          "subtotal_amount": "100.00",
+          "tax_amount": "10.00",
+          "discount_amount": null,
+          "grand_total_amount": "118.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Pump",
+              "quantity": "2",
+              "unit_price": "50.00",
+              "discount_amount": "0.00",
+              "tax_rate": "0.10",
+              "tax_amount": "10.00",
+              "extended_total": "100.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "INVALID",
+        "is_financially_valid": false,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-DISC-HDR-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-HDR-001": "INVALID"
+        }
+      }
+    }
+  ]
+}

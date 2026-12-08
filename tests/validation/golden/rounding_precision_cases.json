@@ -1,0 +1,506 @@
+{
+  "category": "E_ROUNDING_PRECISION",
+  "scenarios": [
+    {
+      "scenario_id": "GOLD-ROUND-001",
+      "name": "ROUND_HALF_UP exact tie rounds upward (100.005 -> 100.01)",
+      "category": "E_ROUNDING_PRECISION",
+      "explanation": "3 * 33.335 = 100.005 -> quantized to 2 decimals with ROUND_HALF_UP = 100.01 matching extended_total=100.01 under strict zero tolerance.",
+      "input": {
+        "document_id": "gold-round-001",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-RND-001",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "HalfUp Labs",
+          "currency": "USD",
+          "subtotal_amount": "100.01",
+          "tax_amount": "10.00",
+          "grand_total_amount": "110.01",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Calibrated Bolt",
+              "quantity_ordered": "3",
+              "unit_price": "33.335",
+              "extended_total": "100.01",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STRICT-ZERO",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "VALID",
+        "is_financially_valid": true,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": true,
+        "requires_human_review": false,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-LINE-001": "VALID",
+          "FIN-HDR-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-ROUND-002",
+      "name": "Discrepancy exactly at line_tolerance (0.01) passes VALID",
+      "category": "E_ROUNDING_PRECISION",
+      "explanation": "3 * 33.33 = 99.99 vs extended_total=100.00 -> diff 0.01 <= line_tolerance 0.01 -> VALID.",
+      "input": {
+        "document_id": "gold-round-002",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-RND-002",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "Boundary Co",
+          "currency": "USD",
+          "subtotal_amount": "100.00",
+          "tax_amount": "10.00",
+          "grand_total_amount": "110.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Gear",
+              "quantity_ordered": "3",
+              "unit_price": "33.33",
+              "extended_total": "100.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "VALID",
+        "is_financially_valid": true,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": true,
+        "requires_human_review": false,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-LINE-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-ROUND-003",
+      "name": "Discrepancy immediately above line_tolerance (0.02 > 0.01) is INVALID",
+      "category": "E_ROUNDING_PRECISION",
+      "explanation": "3 * 33.33 = 99.99 vs extended_total=100.01 -> diff 0.02 > 0.01 -> FIN-LINE-001 INVALID.",
+      "input": {
+        "document_id": "gold-round-003",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-RND-003",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "Boundary Co",
+          "currency": "USD",
+          "subtotal_amount": "100.01",
+          "tax_amount": "10.00",
+          "grand_total_amount": "110.01",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Gear",
+              "quantity_ordered": "3",
+              "unit_price": "33.33",
+              "extended_total": "100.01",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "INVALID",
+        "is_financially_valid": false,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-LINE-001": "INVALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-ROUND-004",
+      "name": "Zero-decimal currency JPY quantizes to scale=0 cleanly",
+      "category": "E_ROUNDING_PRECISION",
+      "explanation": "JPY scale=0 under CUR-ISO-DEFAULT: 3 * 333.4 = 1000.2 -> 1000 JPY; 10% tax = 100 JPY; grand_total = 1100 JPY.",
+      "input": {
+        "document_id": "gold-round-004",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-RND-004",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "Tokyo Parts KK",
+          "currency": "JPY",
+          "subtotal_amount": "1000",
+          "tax_amount": "100",
+          "grand_total_amount": "1100",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Bearing Set",
+              "quantity_ordered": "3",
+              "unit_price": "333.4",
+              "extended_total": "1000",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STRICT-ZERO",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "VALID",
+        "is_financially_valid": true,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": true,
+        "requires_human_review": false,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-CUR-001": "VALID",
+          "FIN-LINE-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-ROUND-005",
+      "name": "Three-decimal currency KWD validated with KWD tolerance 0.001",
+      "category": "E_ROUNDING_PRECISION",
+      "explanation": "KWD scale=3 preserves 3 fractional digits (10.125 * 2 = 20.250), keeping currency scale decoupled from TOL-KWD-01.",
+      "input": {
+        "document_id": "gold-round-005",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-RND-005",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "Kuwait Industrial Co",
+          "currency": "KWD",
+          "subtotal_amount": "20.250",
+          "tax_amount": "1.013",
+          "grand_total_amount": "21.263",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Nozzle",
+              "quantity_ordered": "2",
+              "unit_price": "10.125",
+              "extended_total": "20.250",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-KWD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "VALID",
+        "is_financially_valid": true,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": true,
+        "requires_human_review": false,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-CUR-001": "VALID",
+          "FIN-TOL-001": "VALID",
+          "FIN-HDR-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-ROUND-006",
+      "name": "Missing currency never defaults to USD and skips quantized rules safely",
+      "category": "E_ROUNDING_PRECISION",
+      "explanation": "currency=None triggers FIN-CUR-001=INSUFFICIENT_EVIDENCE; FIN-LINE-001/SUB/HDR record SKIPPED (SKIPPED_MISSING_CURRENCY) triggering FIN-COVERAGE-001.",
+      "input": {
+        "document_id": "gold-round-006",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-RND-006",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "NoCurrency Co",
+          "currency": null,
+          "subtotal_amount": "100.00",
+          "tax_amount": "10.00",
+          "grand_total_amount": "110.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Flange",
+              "quantity_ordered": "2",
+              "unit_price": "50.00",
+              "extended_total": "100.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NEEDS_REVIEW_INCOMPLETE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "INSUFFICIENT_EVIDENCE",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-TAX-001"
+        ],
+        "skipped_rule_ids": ["FIN-LINE-001", "FIN-SUB-001", "FIN-HDR-001"],
+        "skipped_rule_reasons": {
+          "FIN-LINE-001": "SKIPPED_MISSING_CURRENCY",
+          "FIN-SUB-001": "SKIPPED_MISSING_CURRENCY",
+          "FIN-HDR-001": "SKIPPED_MISSING_CURRENCY"
+        },
+        "rule_outcomes": {
+          "FIN-CUR-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-LINE-001": "SKIPPED",
+          "FIN-SUB-001": "SKIPPED",
+          "FIN-HDR-001": "SKIPPED"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-ROUND-007",
+      "name": "Missing tolerance policy triggers FIN-TOL-001 and blocks auto-approval",
+      "category": "E_ROUNDING_PRECISION",
+      "explanation": "tolerance_policy=None never falls back to implicit values; dependent rules record SKIPPED (SKIPPED_MISSING_TOLERANCE_POLICY).",
+      "input": {
+        "document_id": "gold-round-007",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-RND-007",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "Alpha Supply",
+          "currency": "USD",
+          "subtotal_amount": "100.00",
+          "tax_amount": "10.00",
+          "grand_total_amount": "110.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Bolt",
+              "quantity_ordered": "2",
+              "unit_price": "50.00",
+              "extended_total": "100.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": null,
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NEEDS_REVIEW_INCOMPLETE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "INSUFFICIENT_EVIDENCE",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-TAX-001"
+        ],
+        "skipped_rule_ids": ["FIN-LINE-001", "FIN-SUB-001", "FIN-HDR-001"],
+        "skipped_rule_reasons": {
+          "FIN-LINE-001": "SKIPPED_MISSING_TOLERANCE_POLICY",
+          "FIN-SUB-001": "SKIPPED_MISSING_TOLERANCE_POLICY",
+          "FIN-HDR-001": "SKIPPED_MISSING_TOLERANCE_POLICY"
+        },
+        "rule_outcomes": {
+          "FIN-TOL-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-LINE-001": "SKIPPED",
+          "FIN-SUB-001": "SKIPPED",
+          "FIN-HDR-001": "SKIPPED"
+        }
+      }
+    }
+  ]
+}

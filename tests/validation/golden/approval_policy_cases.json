@@ -1,0 +1,365 @@
+{
+  "category": "I_APPROVAL_SEPARATION",
+  "scenarios": [
+    {
+      "scenario_id": "GOLD-APPROVAL-001",
+      "name": "Financially VALID document with auto-approval permitted",
+      "category": "I_APPROVAL_SEPARATION",
+      "explanation": "Total 80.00 <= 100.00 cap and allow_auto_approval=True -> VALID, is_financially_valid=True, eligible_for_auto_approval=True, requires_human_review=False.",
+      "input": {
+        "document_id": "gold-approval-001",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-APP-001",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "Org Supply Co",
+          "currency": "USD",
+          "subtotal_amount": "80.00",
+          "tax_amount": "0.00",
+          "grand_total_amount": "80.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Fasteners",
+              "quantity_ordered": "8",
+              "unit_price": "10.00",
+              "extended_total": "80.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-CAP-100",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "EXPLICITLY_ZERO_TAX_CONFIRMED",
+        "tax_context_source": "DOMESTIC-EXEMPT-001",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "VALID",
+        "is_financially_valid": true,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": true,
+        "requires_human_review": false,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001",
+          "FIN-HDR-001", "FIN-TAX-CTX-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001",
+          "FIN-HDR-001", "FIN-TAX-CTX-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-HDR-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-APPROVAL-002",
+      "name": "Financially VALID document stays VALID when allow_auto_approval=False",
+      "category": "I_APPROVAL_SEPARATION",
+      "explanation": "Organizational policy disables auto-approval -> overall_status=VALID and is_financially_valid=True remain untouched while eligible=False and review=True.",
+      "input": {
+        "document_id": "gold-approval-002",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-APP-002",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "Org Supply Co",
+          "currency": "USD",
+          "subtotal_amount": "80.00",
+          "tax_amount": "0.00",
+          "grand_total_amount": "80.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Fasteners",
+              "quantity_ordered": "8",
+              "unit_price": "10.00",
+              "extended_total": "80.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DISABLED",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "EXPLICITLY_ZERO_TAX_CONFIRMED",
+        "tax_context_source": "DOMESTIC-EXEMPT-001",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "VALID",
+        "is_financially_valid": true,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001",
+          "FIN-HDR-001", "FIN-TAX-CTX-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001",
+          "FIN-HDR-001", "FIN-TAX-CTX-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-HDR-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-APPROVAL-003",
+      "name": "Financially VALID document exceeding max_auto_approval_amount remains VALID",
+      "category": "I_APPROVAL_SEPARATION",
+      "explanation": "Total 250.00 > max_auto_approval_amount 100.00 -> overall_status=VALID, is_financially_valid=True, eligible_for_auto_approval=False, requires_human_review=True.",
+      "input": {
+        "document_id": "gold-approval-003",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-APP-003",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "Org Supply Co",
+          "currency": "USD",
+          "subtotal_amount": "250.00",
+          "tax_amount": "0.00",
+          "grand_total_amount": "250.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Pump",
+              "quantity_ordered": "1",
+              "unit_price": "250.00",
+              "extended_total": "250.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-CAP-100",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "EXPLICITLY_ZERO_TAX_CONFIRMED",
+        "tax_context_source": "DOMESTIC-EXEMPT-001",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "VALID",
+        "is_financially_valid": true,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001",
+          "FIN-HDR-001", "FIN-TAX-CTX-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001",
+          "FIN-HDR-001", "FIN-TAX-CTX-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-HDR-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-APPROVAL-004",
+      "name": "INVALID financial document never eligible even under permissive approval policy",
+      "category": "I_APPROVAL_SEPARATION",
+      "explanation": "Grand total mismatch fails FIN-HDR-001 -> overall=INVALID, is_financially_valid=False, eligible=False, requires_human_review=True.",
+      "input": {
+        "document_id": "gold-approval-004",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-APP-004",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "Org Supply Co",
+          "currency": "USD",
+          "subtotal_amount": "50.00",
+          "tax_amount": "0.00",
+          "grand_total_amount": "60.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Fasteners",
+              "quantity_ordered": "5",
+              "unit_price": "10.00",
+              "extended_total": "50.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "EXPLICITLY_ZERO_TAX_CONFIRMED",
+        "tax_context_source": "DOMESTIC-EXEMPT-001",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "INVALID",
+        "is_financially_valid": false,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001",
+          "FIN-HDR-001", "FIN-TAX-CTX-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001",
+          "FIN-HDR-001", "FIN-TAX-CTX-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-HDR-001": "INVALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-APPROVAL-005",
+      "name": "Inconclusive NEEDS_REVIEW_INCOMPLETE document denied auto-approval with None validity",
+      "category": "I_APPROVAL_SEPARATION",
+      "explanation": "Even below approval limit (50.00 <= 100.00), missing header tax under STANDARD yields is_financially_valid=None, eligible=False, review=True.",
+      "input": {
+        "document_id": "gold-approval-005",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-APP-005",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "Org Supply Co",
+          "currency": "USD",
+          "subtotal_amount": "50.00",
+          "tax_amount": null,
+          "grand_total_amount": "50.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Fasteners",
+              "quantity_ordered": "5",
+              "unit_price": "10.00",
+              "extended_total": "50.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-CAP-100",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NEEDS_REVIEW_INCOMPLETE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001",
+          "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001",
+          "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-TAX-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-HDR-001": "INSUFFICIENT_EVIDENCE"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+# ProcuraX | Git Ignore Configuration
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Data Directories & Downloaded Datasets (CRITICAL: Never commit external or synthetic datasets)
+data/
+datasets/
+storage/
+uploads/
+tmp/
+*.csv
+*.tsv
+*.parquet
+*.h5
+*.feather
+*.jsonl
+*.joblib
+*.pkl
+
+# Runtime Databases, SQLite Checkpoints & Logs
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+checkpoints/
+logs/
+*.log
+
+# Document Storage & Cache
+storage/docs/
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.tiff
+
+# Environment & Secrets (CRITICAL: Never commit secrets)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+*.p12
+*.pfx
+secrets/
+credentials*.json
+
+# Testing & Coverage
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend
+node_modules/
+dist/
+.vite/
+
+# IDE & OS Specific
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

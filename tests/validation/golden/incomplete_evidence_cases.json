@@ -1,0 +1,497 @@
+{
+  "category": "F_INCOMPLETE_EVIDENCE",
+  "scenarios": [
+    {
+      "scenario_id": "GOLD-EVIDENCE-001",
+      "name": "Failed extraction skips domain rules cleanly with FIN-EXT-001 and FIN-COVERAGE-001",
+      "category": "F_INCOMPLETE_EVIDENCE",
+      "explanation": "is_successful=False -> FIN-EXT-001=INSUFFICIENT_EVIDENCE, all other required INVOICE rules SKIPPED, is_financially_valid=None.",
+      "input": {
+        "document_id": "gold-evidence-001",
+        "document_type": "INVOICE",
+        "is_successful": false,
+        "is_partial_extraction": false,
+        "failure_stage": "LLM_COMPLETION",
+        "failure_code": "UPSTREAM_TIMEOUT",
+        "failure_message": "Simulated extraction failure for benchmark.",
+        "construct_mode": "none",
+        "document": null
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NEEDS_REVIEW_INCOMPLETE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "INSUFFICIENT_EVIDENCE",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": ["FIN-EXT-001"],
+        "skipped_rule_ids": [
+          "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001", "FIN-NEG-001",
+          "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001", "FIN-LINE-001",
+          "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_reasons": {
+          "FIN-PARTIAL-001": "SKIPPED_UPSTREAM_EXTRACTION_FAILED",
+          "FIN-LINE-001": "SKIPPED_UPSTREAM_EXTRACTION_FAILED",
+          "FIN-HDR-001": "SKIPPED_UPSTREAM_EXTRACTION_FAILED"
+        },
+        "rule_outcomes": {
+          "FIN-EXT-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-PARTIAL-001": "SKIPPED",
+          "FIN-LINE-001": "SKIPPED"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-EVIDENCE-002",
+      "name": "Partial extraction without concrete arithmetic failure stays NEEDS_REVIEW_INCOMPLETE",
+      "category": "F_INCOMPLETE_EVIDENCE",
+      "explanation": "is_partial_extraction=True fires FIN-PARTIAL-001=INSUFFICIENT_EVIDENCE; retained checks pass -> overall NEEDS_REVIEW_INCOMPLETE, is_financially_valid=None.",
+      "input": {
+        "document_id": "gold-evidence-002",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": true,
+        "omitted_pages": [2, 3],
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-PART-002",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "MultiPage Co",
+          "currency": "USD",
+          "subtotal_amount": "100.00",
+          "tax_amount": "10.00",
+          "grand_total_amount": "110.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Sheet",
+              "quantity_ordered": "2",
+              "unit_price": "50.00",
+              "extended_total": "100.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NEEDS_REVIEW_INCOMPLETE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-PARTIAL-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-LINE-001": "VALID",
+          "FIN-HDR-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-EVIDENCE-003",
+      "name": "Partial extraction with concrete retained mismatch retains INVALID precedence",
+      "category": "F_INCOMPLETE_EVIDENCE",
+      "explanation": "Truncated extraction still evaluates retained lines; 2*50 != 130 triggers FIN-LINE-001=INVALID, overriding FIN-PARTIAL-001 -> INVALID (False).",
+      "input": {
+        "document_id": "gold-evidence-003",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": true,
+        "omitted_pages": [2],
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-PART-003",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "MultiPage Co",
+          "currency": "USD",
+          "subtotal_amount": "130.00",
+          "tax_amount": "13.00",
+          "grand_total_amount": "143.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Sheet",
+              "quantity_ordered": "2",
+              "unit_price": "50.00",
+              "extended_total": "130.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "INVALID",
+        "is_financially_valid": false,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-PARTIAL-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-LINE-001": "INVALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-EVIDENCE-004",
+      "name": "Missing header.tax_amount on PO under STANDARD yields NEEDS_REVIEW_INCOMPLETE (H2)",
+      "category": "F_INCOMPLETE_EVIDENCE",
+      "explanation": "header.tax_amount=None never defaults to 0 under STANDARD mode -> FIN-TAX-001 and FIN-HDR-001 report INSUFFICIENT_EVIDENCE.",
+      "input": {
+        "document_id": "gold-evidence-004",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-INC-004",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "Alpha PO",
+          "currency": "USD",
+          "subtotal_amount": "100.00",
+          "tax_amount": null,
+          "grand_total_amount": "100.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Pipe",
+              "quantity_ordered": "2",
+              "unit_price": "50.00",
+              "extended_total": "100.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NEEDS_REVIEW_INCOMPLETE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-TAX-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-HDR-001": "INSUFFICIENT_EVIDENCE"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-EVIDENCE-005",
+      "name": "Positive line tax_rate with missing line tax_amount stays INSUFFICIENT_EVIDENCE (L5)",
+      "category": "F_INCOMPLETE_EVIDENCE",
+      "explanation": "Line specifies tax_rate=0.10 without tax_amount; FIN-LTAX-001 reports INSUFFICIENT_EVIDENCE rather than synthesizing line tax.",
+      "input": {
+        "document_id": "gold-evidence-005",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-INC-005",
+          "invoice_date": "2024-03-01",
+          "due_date": null,
+          "supplier_legal_name": "Taxless Line Co",
+          "currency": "USD",
+          "subtotal_amount": "100.00",
+          "tax_amount": "10.00",
+          "discount_amount": "0.00",
+          "grand_total_amount": "110.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Module",
+              "quantity": "2",
+              "unit_price": "50.00",
+              "discount_amount": "0.00",
+              "tax_rate": "0.10",
+              "tax_amount": null,
+              "extended_total": "100.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NEEDS_REVIEW_INCOMPLETE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-LTAX-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-LINE-001": "VALID",
+          "FIN-TAX-001": "INSUFFICIENT_EVIDENCE"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-EVIDENCE-006",
+      "name": "Missing discount with MISSING_IN_SOURCE provenance never treated as zero",
+      "category": "F_INCOMPLETE_EVIDENCE",
+      "explanation": "Preserves M4 contract: MISSING_IN_SOURCE on discount_amount does not replace UNCONFIRMED status -> NEEDS_REVIEW_INCOMPLETE.",
+      "input": {
+        "document_id": "gold-evidence-006",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-INC-006",
+          "invoice_date": "2024-03-01",
+          "due_date": null,
+          "supplier_legal_name": "Prov Boundary Co",
+          "currency": "USD",
+          "subtotal_amount": "100.00",
+          "tax_amount": "10.00",
+          "discount_amount": "0.00",
+          "grand_total_amount": "110.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Bolt",
+              "quantity": "2",
+              "unit_price": "50.00",
+              "discount_amount": null,
+              "tax_rate": "0.10",
+              "tax_amount": "10.00",
+              "extended_total": "100.00",
+              "provenance": {
+                "discount_amount": {"extraction_status": "MISSING_IN_SOURCE", "confidence_score": 0.0}
+              }
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NEEDS_REVIEW_INCOMPLETE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-DISC-LINE-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-LINE-001": "INSUFFICIENT_EVIDENCE"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-EVIDENCE-007",
+      "name": "Incomplete required-rule execution triggers FIN-COVERAGE-001 and blocks VALID",
+      "category": "F_INCOMPLETE_EVIDENCE",
+      "explanation": "Simulated omission of required rules from executed_rule_ids causes FIN-COVERAGE-001=INSUFFICIENT_EVIDENCE -> NEEDS_REVIEW_INCOMPLETE.",
+      "simulated_executed_rules_override": ["FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001"],
+      "input": {
+        "document_id": "gold-evidence-007",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-COV-007",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "Alpha PO",
+          "currency": "USD",
+          "subtotal_amount": "100.00",
+          "tax_amount": "10.00",
+          "grand_total_amount": "110.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Pipe",
+              "quantity_ordered": "2",
+              "unit_price": "50.00",
+              "extended_total": "100.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NEEDS_REVIEW_INCOMPLETE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "INSUFFICIENT_EVIDENCE",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001"
+        ],
+        "executed_rule_ids": ["FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001"],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {}
+      }
+    }
+  ]
+}

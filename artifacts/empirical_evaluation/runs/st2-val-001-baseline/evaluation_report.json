@@ -1,0 +1,566 @@
+{
+  "run_id": "st2-val-001-baseline",
+  "evaluated_at_utc": "2026-12-08T07:07:32.673916+00:00",
+  "dataset_version": "1.0.0",
+  "dataset_split": "MULTI_SPLIT_AND_TEST",
+  "software_version": "0.5.0-st2",
+  "configuration_hash": "8e7a56247ebe0b2c",
+  "model_or_provider_id": null,
+  "environment": {
+    "python_version": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "tesseract_available": false,
+    "openai_api_key_configured": false,
+    "git_commit": null
+  },
+  "ocr_synthetic_report": {
+    "component": "ocr_and_pdf_extraction_synthetic",
+    "status": "EVALUATED",
+    "data_source": "SYNTHETIC",
+    "attempted_count": 4,
+    "succeeded_count": 4,
+    "excluded_count": 0,
+    "failed_count": 0,
+    "reason_if_not_evaluated": null,
+    "limitations": [
+      "Tesseract scanned-image OCR was not exercised (tesseract_available=False; digital PDFs evaluated)."
+    ],
+    "mean_cer": 0.0,
+    "mean_wer": 0.0,
+    "mean_normalized_similarity": 1.0,
+    "ocr_success_rate": 1.0,
+    "empty_text_rate": 0.0,
+    "page_success_rate": 1.0,
+    "mean_ms_per_page": 6.7413,
+    "mean_ms_per_document": 8.4266,
+    "tesseract_ocr_status": "NOT_EVALUATED",
+    "grouped_by_quality": {
+      "MULTI_PAGE_PDF": {
+        "count": 1,
+        "mean_cer": 0.0,
+        "mean_wer": 0.0
+      },
+      "PDF_DIGITAL_TEXT": {
+        "count": 3,
+        "mean_cer": 0.0,
+        "mean_wer": 0.0
+      }
+    },
+    "document_metrics": [
+      {
+        "document_id": "SYN-DOC-INV-001",
+        "quality_category": "PDF_DIGITAL_TEXT",
+        "document_type": "INVOICE",
+        "page_count": 1,
+        "char_error_rate": 0.0,
+        "word_error_rate": 0.0,
+        "normalized_similarity": 1.0,
+        "empty_text": false,
+        "succeeded": true,
+        "duration_ms": 16.5617,
+        "raw_text_length": 297,
+        "error_message": null
+      },
+      {
+        "document_id": "SYN-DOC-INV-002",
+        "quality_category": "MULTI_PAGE_PDF",
+        "document_type": "INVOICE",
+        "page_count": 2,
+        "char_error_rate": 0.0,
+        "word_error_rate": 0.0,
+        "normalized_similarity": 1.0,
+        "empty_text": false,
+        "succeeded": true,
+        "duration_ms": 6.2907,
+        "raw_text_length": 332,
+        "error_message": null
+      },
+      {
+        "document_id": "SYN-DOC-PO-003",
+        "quality_category": "PDF_DIGITAL_TEXT",
+        "document_type": "PURCHASE_ORDER",
+        "page_count": 1,
+        "char_error_rate": 0.0,
+        "word_error_rate": 0.0,
+        "normalized_similarity": 1.0,
+        "empty_text": false,
+        "succeeded": true,
+        "duration_ms": 6.4182,
+        "raw_text_length": 211,
+        "error_message": null
+      },
+      {
+        "document_id": "SYN-DOC-GRN-004",
+        "quality_category": "PDF_DIGITAL_TEXT",
+        "document_type": "GOODS_RECEIPT_NOTE",
+        "page_count": 1,
+        "char_error_rate": 0.0,
+        "word_error_rate": 0.0,
+        "normalized_similarity": 1.0,
+        "empty_text": false,
+        "succeeded": true,
+        "duration_ms": 4.4357,
+        "raw_text_length": 143,
+        "error_message": null
+      }
+    ]
+  },
+  "ocr_real_report": {
+    "component": "ocr_and_pdf_extraction_real",
+    "status": "NOT_EVALUATED",
+    "data_source": "REAL",
+    "attempted_count": 0,
+    "succeeded_count": 0,
+    "excluded_count": 0,
+    "failed_count": 0,
+    "reason_if_not_evaluated": "No eligible REAL documents present in dataset manifest.",
+    "limitations": [],
+    "mean_cer": null,
+    "mean_wer": null,
+    "mean_normalized_similarity": null,
+    "ocr_success_rate": null,
+    "empty_text_rate": null,
+    "page_success_rate": null,
+    "mean_ms_per_page": null,
+    "mean_ms_per_document": null,
+    "tesseract_ocr_status": "NOT_EVALUATED",
+    "grouped_by_quality": {},
+    "document_metrics": []
+  },
+  "extraction_report": {
+    "component": "structured_extraction_and_grounding",
+    "status": "NOT_EVALUATED",
+    "data_source": "SYNTHETIC",
+    "attempted_count": 4,
+    "succeeded_count": 0,
+    "excluded_count": 0,
+    "failed_count": 0,
+    "reason_if_not_evaluated": "Live LLM structured extraction NOT_EVALUATED (allow_live_api=False). Deterministic TokenProvenanceBinder grounding executed offline.",
+    "limitations": [
+      "Field extraction P/R/F1 from GPT Structured Outputs is NOT_EVALUATED offline.",
+      "Deterministic TokenProvenanceBinder evidence_coverage_rate=0.567568 over 4 docs."
+    ],
+    "schema_valid_rate": null,
+    "overall_field_accuracy": null,
+    "line_item_precision": null,
+    "line_item_recall": null,
+    "line_item_f1": null,
+    "field_metrics": [],
+    "grounding_metrics": {
+      "total_fields_evaluated": 74,
+      "valid_source_provenance_count": 42,
+      "unsupported_claim_count": 32,
+      "missing_provenance_count": 0,
+      "invalid_source_ref_count": 0,
+      "evidence_coverage_rate": 0.567568
+    }
+  },
+  "validation_report": {
+    "component": "financial_validation_m61_m63",
+    "status": "EVALUATED",
+    "data_source": "SYNTHETIC",
+    "attempted_count": 66,
+    "succeeded_count": 66,
+    "excluded_count": 0,
+    "failed_count": 0,
+    "reason_if_not_evaluated": null,
+    "limitations": [
+      "Evaluated frozen M6.3 suite over 'tests/validation/golden' in 235.10 ms wall time."
+    ],
+    "dataset_id": "procurax-financial-validation-golden",
+    "overall_status_accuracy": 1.0,
+    "financial_validity_accuracy": 1.0,
+    "invalid_detection_recall": 1.0,
+    "incomplete_evidence_recall": null,
+    "false_positive_validation_failures": 0,
+    "false_negative_validation_failures": 0,
+    "rule_level_precision": 0.380223,
+    "rule_level_recall": 0.380223,
+    "mismatches": []
+  },
+  "matching_report": {
+    "component": "three_way_matching_st2_mat_001",
+    "status": "EVALUATED",
+    "data_source": "SYNTHETIC",
+    "attempted_count": 8,
+    "succeeded_count": 8,
+    "excluded_count": 0,
+    "failed_count": 0,
+    "reason_if_not_evaluated": null,
+    "limitations": [],
+    "exact_match_rate": 1.0,
+    "mismatch_detection_recall": 1.0,
+    "partial_match_accuracy": 1.0,
+    "insufficient_evidence_accuracy": 1.0,
+    "false_matches": 0,
+    "missed_mismatches": 0,
+    "line_level_accuracy": 1.0,
+    "quantity_discrepancy_recall": 1.0,
+    "price_discrepancy_recall": 1.0,
+    "scenario_outcomes": [
+      {
+        "scenario_id": "MAT-CASE-01-CLEAN-1TO1",
+        "expected_status": "MATCHED",
+        "actual_status": "MATCHED",
+        "expected_has_discrepancy": false,
+        "actual_has_discrepancy": false,
+        "expected_discrepancy_types": [],
+        "actual_discrepancy_types": [],
+        "passed": true
+      },
+      {
+        "scenario_id": "MAT-CASE-02-MULTI-GRN",
+        "expected_status": "MATCHED",
+        "actual_status": "MATCHED",
+        "expected_has_discrepancy": false,
+        "actual_has_discrepancy": false,
+        "expected_discrepancy_types": [],
+        "actual_discrepancy_types": [],
+        "passed": true
+      },
+      {
+        "scenario_id": "MAT-CASE-03-PARTIAL-DELIVERY",
+        "expected_status": "PARTIALLY_MATCHED",
+        "actual_status": "PARTIALLY_MATCHED",
+        "expected_has_discrepancy": true,
+        "actual_has_discrepancy": true,
+        "expected_discrepancy_types": [
+          "MAT-QTY-005"
+        ],
+        "actual_discrepancy_types": [
+          "MAT-QTY-005"
+        ],
+        "passed": true
+      },
+      {
+        "scenario_id": "MAT-CASE-04-SPLIT-INVOICE-LINES",
+        "expected_status": "MATCHED",
+        "actual_status": "MATCHED",
+        "expected_has_discrepancy": false,
+        "actual_has_discrepancy": false,
+        "expected_discrepancy_types": [],
+        "actual_discrepancy_types": [],
+        "passed": true
+      },
+      {
+        "scenario_id": "MAT-CASE-05-REJECTED-QTY",
+        "expected_status": "MISMATCHED",
+        "actual_status": "MISMATCHED",
+        "expected_has_discrepancy": true,
+        "actual_has_discrepancy": true,
+        "expected_discrepancy_types": [
+          "MAT-QTY-004",
+          "MAT-QTY-007"
+        ],
+        "actual_discrepancy_types": [
+          "MAT-QTY-004",
+          "MAT-QTY-007"
+        ],
+        "passed": true
+      },
+      {
+        "scenario_id": "MAT-CASE-06-MULTILINE-MIXED",
+        "expected_status": "MISMATCHED",
+        "actual_status": "MISMATCHED",
+        "expected_has_discrepancy": true,
+        "actual_has_discrepancy": true,
+        "expected_discrepancy_types": [
+          "MAT-PRICE-002"
+        ],
+        "actual_discrepancy_types": [
+          "MAT-PRICE-002"
+        ],
+        "passed": true
+      },
+      {
+        "scenario_id": "MAT-CASE-07-MISSING-EVIDENCE",
+        "expected_status": "INSUFFICIENT_EVIDENCE",
+        "actual_status": "INSUFFICIENT_EVIDENCE",
+        "expected_has_discrepancy": true,
+        "actual_has_discrepancy": true,
+        "expected_discrepancy_types": [
+          "MAT-EVID-001"
+        ],
+        "actual_discrepancy_types": [
+          "MAT-EVID-001"
+        ],
+        "passed": true
+      },
+      {
+        "scenario_id": "MAT-CASE-08-WITHIN-TOLERANCE",
+        "expected_status": "MATCHED_WITHIN_TOLERANCE",
+        "actual_status": "MATCHED_WITHIN_TOLERANCE",
+        "expected_has_discrepancy": true,
+        "actual_has_discrepancy": true,
+        "expected_discrepancy_types": [
+          "MAT-PRICE-001"
+        ],
+        "actual_discrepancy_types": [
+          "MAT-PRICE-001"
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "supplier_report": {
+    "component": "supplier_intelligence_st2_sup_001",
+    "status": "EVALUATED",
+    "data_source": "SYNTHETIC",
+    "attempted_count": 120,
+    "succeeded_count": 120,
+    "excluded_count": 0,
+    "failed_count": 0,
+    "reason_if_not_evaluated": null,
+    "limitations": [
+      "Evaluated exclusively on held-out synthetic procurement transactions; results verify algorithmic behavior and do not claim real-world accuracy."
+    ],
+    "dataset_id": "procurax-synth-proc-seed42-n600",
+    "evaluation_split": "TEST",
+    "iqr_precision": 1.0,
+    "iqr_recall": 0.9375,
+    "iqr_f1": 0.967742,
+    "iqr_accuracy": 0.991667,
+    "if_precision": 0.424242,
+    "if_recall": 0.875,
+    "if_f1": 0.571428,
+    "if_accuracy": 0.825,
+    "ensemble_precision": 0.457143,
+    "ensemble_recall": 1.0,
+    "ensemble_f1": 0.627451,
+    "ensemble_accuracy": 0.841667,
+    "ensemble_fpr": 0.182692,
+    "ensemble_fnr": 0.0,
+    "spi_tier_consistency_checked": true,
+    "reliable_supplier_mean_spi": "88.24",
+    "risk_supplier_mean_spi": "71.49"
+  },
+  "end_to_end_report": {
+    "component": "end_to_end_langgraph_governance",
+    "status": "EVALUATED",
+    "data_source": "SYNTHETIC",
+    "attempted_count": 3,
+    "succeeded_count": 3,
+    "excluded_count": 0,
+    "failed_count": 0,
+    "reason_if_not_evaluated": null,
+    "limitations": [
+      "Offline E2E benchmark uses deterministic ground-truth structuring stub so Ingestion -> PDF Extraction -> Grounding -> M6.1 -> ST2-MAT-001 -> LangGraph -> ST2-AGT-002 Governance run deterministically without fabricated LLM calls."
+    ],
+    "technical_success_rate": 1.0,
+    "final_outcome_accuracy": 1.0,
+    "review_routing_accuracy": 1.0,
+    "exception_routing_accuracy": 1.0,
+    "incomplete_evidence_accuracy": null,
+    "deterministic_repeatability_verified": true,
+    "case_results": [
+      {
+        "case_id": "E2E-CASE-01-CLEAN-AUTO-COMPLETE",
+        "data_source": "SYNTHETIC",
+        "technical_execution_succeeded": true,
+        "extraction_correct": true,
+        "validation_correct": true,
+        "matching_correct": true,
+        "governance_routing_correct": true,
+        "final_workflow_correct": true,
+        "expected_final_outcome": "COMPLETED",
+        "actual_final_outcome": "COMPLETED",
+        "failed_stage": null,
+        "controlled_test_actor_used": null,
+        "total_duration_ms": 121.4564
+      },
+      {
+        "case_id": "E2E-CASE-02-PARTIAL-GOVERNED-APPROVE",
+        "data_source": "SYNTHETIC",
+        "technical_execution_succeeded": true,
+        "extraction_correct": true,
+        "validation_correct": true,
+        "matching_correct": true,
+        "governance_routing_correct": true,
+        "final_workflow_correct": true,
+        "expected_final_outcome": "COMPLETED",
+        "actual_final_outcome": "COMPLETED",
+        "failed_stage": null,
+        "controlled_test_actor_used": "analyst-bench-01",
+        "total_duration_ms": 137.1506
+      },
+      {
+        "case_id": "E2E-CASE-03-INVALID-GOVERNED-REJECT",
+        "data_source": "SYNTHETIC",
+        "technical_execution_succeeded": true,
+        "extraction_correct": true,
+        "validation_correct": true,
+        "matching_correct": true,
+        "governance_routing_correct": true,
+        "final_workflow_correct": true,
+        "expected_final_outcome": "REJECTED",
+        "actual_final_outcome": "REJECTED",
+        "failed_stage": null,
+        "controlled_test_actor_used": "analyst-bench-01",
+        "total_duration_ms": 128.0799
+      }
+    ]
+  },
+  "performance_report": {
+    "ocr_synthetic": {
+      "component_name": "ocr_and_pdf_extraction_synthetic",
+      "sample_count": 4,
+      "failure_count": 0,
+      "cold_start_ms": 16.5617,
+      "warm_min_ms": 4.4357,
+      "warm_median_ms": 6.2907,
+      "warm_mean_ms": 5.7149,
+      "warm_p95_ms": 6.4055,
+      "warm_max_ms": 6.4182,
+      "all_min_ms": 4.4357,
+      "all_median_ms": 6.3544,
+      "all_mean_ms": 8.4266,
+      "all_p95_ms": 15.0402,
+      "all_max_ms": 16.5617
+    },
+    "extraction_or_grounding": {
+      "component_name": "token_provenance_grounding",
+      "sample_count": 4,
+      "failure_count": 0,
+      "cold_start_ms": 4.8369,
+      "warm_min_ms": 1.2793,
+      "warm_median_ms": 2.995,
+      "warm_mean_ms": 3.9089,
+      "warm_p95_ms": 7.0067,
+      "warm_max_ms": 7.4525,
+      "all_min_ms": 1.2793,
+      "all_median_ms": 3.916,
+      "all_mean_ms": 4.1409,
+      "all_p95_ms": 7.0602,
+      "all_max_ms": 7.4525
+    },
+    "financial_validation": {
+      "component_name": "financial_validation_engine",
+      "sample_count": 66,
+      "failure_count": 0,
+      "cold_start_ms": 0.2492,
+      "warm_min_ms": 0.0768,
+      "warm_median_ms": 0.1864,
+      "warm_mean_ms": 0.2069,
+      "warm_p95_ms": 0.2639,
+      "warm_max_ms": 2.0026,
+      "all_min_ms": 0.0768,
+      "all_median_ms": 0.187,
+      "all_mean_ms": 0.2075,
+      "all_p95_ms": 0.2639,
+      "all_max_ms": 2.0026
+    },
+    "three_way_matching": {
+      "component_name": "three_way_matching_engine",
+      "sample_count": 8,
+      "failure_count": 0,
+      "cold_start_ms": 0.6299,
+      "warm_min_ms": 0.1824,
+      "warm_median_ms": 0.2114,
+      "warm_mean_ms": 0.2161,
+      "warm_p95_ms": 0.2501,
+      "warm_max_ms": 0.2528,
+      "all_min_ms": 0.1824,
+      "all_median_ms": 0.2192,
+      "all_mean_ms": 0.2678,
+      "all_p95_ms": 0.4979,
+      "all_max_ms": 0.6299
+    },
+    "supplier_intelligence": {
+      "component_name": "supplier_intelligence_engine",
+      "sample_count": 2,
+      "failure_count": 0,
+      "cold_start_ms": 2748.8978,
+      "warm_min_ms": 202.4738,
+      "warm_median_ms": 202.4738,
+      "warm_mean_ms": 202.4738,
+      "warm_p95_ms": 202.4738,
+      "warm_max_ms": 202.4738,
+      "all_min_ms": 202.4738,
+      "all_median_ms": 1475.6858,
+      "all_mean_ms": 1475.6858,
+      "all_p95_ms": 2621.5766,
+      "all_max_ms": 2748.8978
+    },
+    "end_to_end_workflow": {
+      "component_name": "end_to_end_pipeline",
+      "sample_count": 3,
+      "failure_count": 0,
+      "cold_start_ms": 121.4564,
+      "warm_min_ms": 128.0799,
+      "warm_median_ms": 132.6153,
+      "warm_mean_ms": 132.6153,
+      "warm_p95_ms": 136.6971,
+      "warm_max_ms": 137.1506,
+      "all_min_ms": 121.4564,
+      "all_median_ms": 128.0799,
+      "all_mean_ms": 128.8956,
+      "all_p95_ms": 136.2435,
+      "all_max_ms": 137.1506
+    }
+  },
+  "cost_report": {
+    "status": "NOT_EVALUATED",
+    "provider": null,
+    "model_name": null,
+    "pricing_version": null,
+    "api_calls": 0,
+    "failed_requests": 0,
+    "retry_count": 0,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "estimated_cost": null,
+    "cost_currency": null,
+    "is_estimated_not_billed": true,
+    "mean_api_latency_ms": null,
+    "notes": "Offline deterministic mode (allow_live_api=False): zero live OpenAI calls made."
+  },
+  "confidence_report": {
+    "status": "NOT_EVALUATED",
+    "exposed_confidence_source": "DocumentClassifier/FieldProvenance",
+    "sample_count": 0,
+    "mean_confidence": null,
+    "high_confidence_incorrect_count": 0,
+    "low_confidence_correct_count": 0,
+    "expected_calibration_error": null,
+    "abstention_rate": null,
+    "bands": [],
+    "notes": "Confidence calibration NOT_EVALUATED: offline mode emits no probabilistic LLM confidences."
+  },
+  "error_analysis": {
+    "total_errors_or_mismatches": 0,
+    "counts_by_root_cause": {},
+    "details": []
+  },
+  "baseline_comparison": {
+    "m63_baseline_total": 66,
+    "m63_baseline_passed": 66,
+    "m63_unchanged": true,
+    "real_vs_synthetic_comparison_status": "NOT_EVALUATED",
+    "improvements": [
+      "Supplier Multi-Feature Ensemble F1=0.6275 vs Single-IQR Baseline F1=0.9677 on synthetic TEST split."
+    ],
+    "regressions": [],
+    "unchanged": [
+      "M6.3 Deterministic Financial Validation unchanged (66/66)."
+    ],
+    "incompatible_comparisons": [
+      "Synthetic benchmark scores cannot be compared directly to real confidential vendor accuracy without real annotated corpus."
+    ],
+    "evaluation_gaps": [
+      "Tesseract scanned-image OCR NOT_EVALUATED (tesseract_available=False).",
+      "Real confidential procurement document benchmark NOT_EVALUATED (no REAL documents supplied).",
+      "Live LLM document classification & structured extraction NOT_EVALUATED (offline mode).",
+      "Live OpenAI token & API cost benchmark NOT_EVALUATED (allow_live_api=False).",
+      "Confidence calibration ECE NOT_EVALUATED (no live LLM confidence outputs)."
+    ]
+  },
+  "known_limitations": [
+    "Tesseract scanned-image OCR NOT_EVALUATED (tesseract_available=False).",
+    "Real confidential procurement document benchmark NOT_EVALUATED (no REAL documents supplied).",
+    "Live LLM document classification & structured extraction NOT_EVALUATED (offline mode).",
+    "Live OpenAI token & API cost benchmark NOT_EVALUATED (allow_live_api=False).",
+    "Confidence calibration ECE NOT_EVALUATED (no live LLM confidence outputs)."
+  ]
+}

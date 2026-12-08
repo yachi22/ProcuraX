@@ -1,0 +1,126 @@
+{
+  "dataset_id": "procurax-financial-validation-golden",
+  "version": "1.0.0",
+  "schema_version": "1.0",
+  "target_milestone": "ST2-PH4-M6.2",
+  "authoring_method": "independent_hand_calculated_from_m6_contract",
+  "determinism": {
+    "uses_live_llm": false,
+    "uses_engine_to_generate_expectations": false,
+    "randomness": "none"
+  },
+  "named_policies": {
+    "TOL-STD-01": {
+      "policy_id": "POL-GOLD-STD-01",
+      "config_source": "golden-benchmark-spec-v1",
+      "line_tolerance": "0.01",
+      "header_tolerance": "0.02",
+      "tax_tolerance": "0.02"
+    },
+    "TOL-STRICT-ZERO": {
+      "policy_id": "POL-GOLD-STRICT-00",
+      "config_source": "golden-benchmark-strict-v1",
+      "line_tolerance": "0.00",
+      "header_tolerance": "0.00",
+      "tax_tolerance": "0.00"
+    },
+    "TOL-KWD-01": {
+      "policy_id": "POL-GOLD-KWD-01",
+      "config_source": "golden-benchmark-kwd-v1",
+      "line_tolerance": "0.001",
+      "header_tolerance": "0.002",
+      "tax_tolerance": "0.002"
+    },
+    "CUR-ISO-DEFAULT": {
+      "currency_scales": {
+        "USD": 2,
+        "EUR": 2,
+        "GBP": 2,
+        "CAD": 2,
+        "AUD": 2,
+        "CHF": 2,
+        "INR": 2,
+        "JPY": 0,
+        "KWD": 3
+      }
+    },
+    "CUR-CUSTOM-JPY4": {
+      "currency_scales": {
+        "JPY": 4,
+        "USD": 2
+      }
+    },
+    "APP-DEFAULT": {
+      "allow_auto_approval": true,
+      "max_auto_approval_amount": null,
+      "require_trusted_context_for_auto_approval": false,
+      "require_human_review_for_grn": false
+    },
+    "APP-DISABLED": {
+      "allow_auto_approval": false,
+      "max_auto_approval_amount": null,
+      "require_trusted_context_for_auto_approval": false,
+      "require_human_review_for_grn": false
+    },
+    "APP-CAP-100": {
+      "allow_auto_approval": true,
+      "max_auto_approval_amount": "100.00",
+      "require_trusted_context_for_auto_approval": false,
+      "require_human_review_for_grn": false
+    },
+    "APP-GRN-REVIEW": {
+      "allow_auto_approval": true,
+      "max_auto_approval_amount": null,
+      "require_trusted_context_for_auto_approval": false,
+      "require_human_review_for_grn": true
+    }
+  },
+  "fixture_files": [
+    {
+      "category": "A_BASIC_FINANCIAL",
+      "file": "basic_financial_cases.json",
+      "expected_count": 6
+    },
+    {
+      "category": "B_INVALID_FINANCIAL",
+      "file": "invalid_financial_cases.json",
+      "expected_count": 6
+    },
+    {
+      "category": "C_DISCOUNT_VALIDATION",
+      "file": "discount_cases.json",
+      "expected_count": 10
+    },
+    {
+      "category": "D_TAX_VALIDATION",
+      "file": "tax_cases.json",
+      "expected_count": 11
+    },
+    {
+      "category": "E_ROUNDING_PRECISION",
+      "file": "rounding_precision_cases.json",
+      "expected_count": 7
+    },
+    {
+      "category": "F_INCOMPLETE_EVIDENCE",
+      "file": "incomplete_evidence_cases.json",
+      "expected_count": 7
+    },
+    {
+      "category": "G_PROVENANCE_TRUST",
+      "file": "provenance_cases.json",
+      "expected_count": 6
+    },
+    {
+      "category": "H_GRN_NON_MONETARY",
+      "file": "grn_cases.json",
+      "expected_count": 8
+    },
+    {
+      "category": "I_APPROVAL_SEPARATION",
+      "file": "approval_policy_cases.json",
+      "expected_count": 5
+    }
+  ],
+  "total_scenarios": 66
+}

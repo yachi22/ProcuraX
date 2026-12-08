@@ -1,0 +1,485 @@
+{
+  "category": "G_PROVENANCE_TRUST",
+  "scenarios": [
+    {
+      "scenario_id": "GOLD-PROV-001",
+      "name": "Verified EXTRACTED_EXACT/NORMALIZED provenance passes FIN-PROV-001",
+      "category": "G_PROVENANCE_TRUST",
+      "explanation": "All present header and line financial fields carry EXTRACTED_EXACT or EXTRACTED_NORMALIZED provenance when require_verified_provenance_for_financials=True.",
+      "input": {
+        "document_id": "gold-prov-001",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-PRV-001",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "Grounded Tech",
+          "currency": "USD",
+          "subtotal_amount": "100.00",
+          "tax_amount": "10.00",
+          "grand_total_amount": "110.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Controller",
+              "quantity_ordered": "2",
+              "unit_price": "50.00",
+              "extended_total": "100.00",
+              "provenance": {
+                "quantity_ordered": {"extraction_status": "EXTRACTED_EXACT", "confidence_score": 1.0},
+                "unit_price": {"extraction_status": "EXTRACTED_EXACT", "confidence_score": 1.0},
+                "extended_total": {"extraction_status": "EXTRACTED_NORMALIZED", "confidence_score": 1.0}
+              }
+            }
+          ],
+          "provenance": {
+            "subtotal_amount": {"extraction_status": "EXTRACTED_EXACT", "confidence_score": 1.0},
+            "tax_amount": {"extraction_status": "EXTRACTED_NORMALIZED", "confidence_score": 1.0},
+            "grand_total_amount": {"extraction_status": "EXTRACTED_EXACT", "confidence_score": 1.0}
+          }
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": true
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "VALID",
+        "is_financially_valid": true,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": true,
+        "requires_human_review": false,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001",
+          "FIN-HDR-001", "FIN-PROV-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001",
+          "FIN-HDR-001", "FIN-PROV-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-PROV-001": "VALID",
+          "FIN-HDR-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-PROV-002",
+      "name": "UNVERIFIED financial value prevents conclusive validation under provenance gate",
+      "category": "G_PROVENANCE_TRUST",
+      "explanation": "Arithmetic balances, but grand_total_amount provenance is UNVERIFIED -> FIN-PROV-001=INSUFFICIENT_EVIDENCE -> NEEDS_REVIEW_INCOMPLETE (None).",
+      "input": {
+        "document_id": "gold-prov-002",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-PRV-002",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "Ungrounded Tech",
+          "currency": "USD",
+          "subtotal_amount": "100.00",
+          "tax_amount": "10.00",
+          "grand_total_amount": "110.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Controller",
+              "quantity_ordered": "2",
+              "unit_price": "50.00",
+              "extended_total": "100.00",
+              "provenance": {
+                "quantity_ordered": {"extraction_status": "EXTRACTED_EXACT", "confidence_score": 1.0},
+                "unit_price": {"extraction_status": "EXTRACTED_EXACT", "confidence_score": 1.0},
+                "extended_total": {"extraction_status": "EXTRACTED_EXACT", "confidence_score": 1.0}
+              }
+            }
+          ],
+          "provenance": {
+            "subtotal_amount": {"extraction_status": "EXTRACTED_EXACT", "confidence_score": 1.0},
+            "tax_amount": {"extraction_status": "EXTRACTED_EXACT", "confidence_score": 1.0},
+            "grand_total_amount": {"extraction_status": "UNVERIFIED", "confidence_score": 0.0}
+          }
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": true
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NEEDS_REVIEW_INCOMPLETE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001",
+          "FIN-HDR-001", "FIN-PROV-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001",
+          "FIN-HDR-001", "FIN-PROV-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-PROV-001": "INSUFFICIENT_EVIDENCE",
+          "FIN-HDR-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-PROV-003",
+      "name": "AMBIGUOUS line unit_price provenance blocks verification",
+      "category": "G_PROVENANCE_TRUST",
+      "explanation": "AMBIGUOUS token candidate on unit_price triggers FIN-PROV-001=INSUFFICIENT_EVIDENCE -> NEEDS_REVIEW_INCOMPLETE.",
+      "input": {
+        "document_id": "gold-prov-003",
+        "document_type": "PURCHASE_ORDER",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "PURCHASE_ORDER",
+          "po_number": "PO-PRV-003",
+          "issue_date": "2024-03-01",
+          "expected_delivery_date": null,
+          "supplier_legal_name": "Ambiguous Tech",
+          "currency": "USD",
+          "subtotal_amount": "100.00",
+          "tax_amount": "10.00",
+          "grand_total_amount": "110.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Controller",
+              "quantity_ordered": "2",
+              "unit_price": "50.00",
+              "extended_total": "100.00",
+              "provenance": {
+                "quantity_ordered": {"extraction_status": "EXTRACTED_EXACT", "confidence_score": 1.0},
+                "unit_price": {"extraction_status": "AMBIGUOUS", "confidence_score": 0.0},
+                "extended_total": {"extraction_status": "EXTRACTED_EXACT", "confidence_score": 1.0}
+              }
+            }
+          ],
+          "provenance": {
+            "subtotal_amount": {"extraction_status": "EXTRACTED_EXACT", "confidence_score": 1.0},
+            "tax_amount": {"extraction_status": "EXTRACTED_EXACT", "confidence_score": 1.0},
+            "grand_total_amount": {"extraction_status": "EXTRACTED_EXACT", "confidence_score": 1.0}
+          }
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": true
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "NEEDS_REVIEW_INCOMPLETE",
+        "is_financially_valid": null,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001",
+          "FIN-HDR-001", "FIN-PROV-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001",
+          "FIN-HDR-001", "FIN-PROV-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-PROV-001": "INSUFFICIENT_EVIDENCE"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-PROV-004",
+      "name": "Trusted EXPLICITLY_ZERO_TAX_CONFIRMED and EXPLICITLY_NO_DISCOUNTS validate missing optional fields",
+      "category": "G_PROVENANCE_TRUST",
+      "explanation": "Both trusted overrides supplied with non-empty source; conditional rules FIN-TAX-CTX-001 and FIN-DISC-CTX-001 both execute and pass.",
+      "input": {
+        "document_id": "gold-prov-004",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-PRV-004",
+          "invoice_date": "2024-03-01",
+          "due_date": null,
+          "supplier_legal_name": "Trusted Contract Co",
+          "currency": "USD",
+          "subtotal_amount": "200.00",
+          "tax_amount": "0.00",
+          "discount_amount": null,
+          "grand_total_amount": "200.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Bulk Sensor",
+              "quantity": "4",
+              "unit_price": "50.00",
+              "discount_amount": null,
+              "tax_rate": null,
+              "tax_amount": null,
+              "extended_total": "200.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "EXPLICITLY_ZERO_TAX_CONFIRMED",
+        "tax_context_source": "TAX-ENGINE-TX-00",
+        "discount_status": "EXPLICITLY_NO_DISCOUNTS",
+        "discount_confirmation_source": "PO-MASTER-NO-DISC"
+      },
+      "expected": {
+        "overall_status": "VALID",
+        "is_financially_valid": true,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": true,
+        "requires_human_review": false,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001",
+          "FIN-TAX-CTX-001", "FIN-DISC-CTX-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001",
+          "FIN-TAX-CTX-001", "FIN-DISC-CTX-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-TAX-CTX-001": "VALID",
+          "FIN-DISC-CTX-001": "VALID",
+          "FIN-TAX-001": "VALID",
+          "FIN-HDR-001": "VALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-PROV-005",
+      "name": "Conflicting positive tax under EXPLICITLY_ZERO_TAX_CONFIRMED yields INVALID",
+      "category": "G_PROVENANCE_TRUST",
+      "explanation": "Invoice states tax_amount=20.00 while trusted context states EXPLICITLY_ZERO_TAX_CONFIRMED -> TRUSTED_TAX_CONTRADICTION.",
+      "input": {
+        "document_id": "gold-prov-005",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-PRV-005",
+          "invoice_date": "2024-03-01",
+          "due_date": null,
+          "supplier_legal_name": "Conflict Co",
+          "currency": "USD",
+          "subtotal_amount": "200.00",
+          "tax_amount": "20.00",
+          "discount_amount": "0.00",
+          "grand_total_amount": "220.00",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Bulk Sensor",
+              "quantity": "4",
+              "unit_price": "50.00",
+              "discount_amount": "0.00",
+              "tax_rate": "0.10",
+              "tax_amount": "20.00",
+              "extended_total": "200.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "EXPLICITLY_ZERO_TAX_CONFIRMED",
+        "tax_context_source": "TAX-ENGINE-TX-00",
+        "discount_status": "UNCONFIRMED"
+      },
+      "expected": {
+        "overall_status": "INVALID",
+        "is_financially_valid": false,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001",
+          "FIN-TAX-CTX-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001",
+          "FIN-TAX-CTX-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-TAX-CTX-001": "INVALID",
+          "FIN-LTAX-001": "INVALID",
+          "FIN-TAX-001": "INVALID"
+        }
+      }
+    },
+    {
+      "scenario_id": "GOLD-PROV-006",
+      "name": "Conflicting positive line discount under EXPLICITLY_NO_DISCOUNTS yields INVALID",
+      "category": "G_PROVENANCE_TRUST",
+      "explanation": "Line specifies discount_amount=5.00 while trusted context asserts EXPLICITLY_NO_DISCOUNTS -> FIN-DISC-CTX-001 and FIN-DISC-LINE-001 = INVALID.",
+      "input": {
+        "document_id": "gold-prov-006",
+        "document_type": "INVOICE",
+        "is_successful": true,
+        "is_partial_extraction": false,
+        "construct_mode": "validated",
+        "document": {
+          "document_type": "INVOICE",
+          "invoice_number": "INV-PRV-006",
+          "invoice_date": "2024-03-01",
+          "due_date": null,
+          "supplier_legal_name": "Conflict Co",
+          "currency": "USD",
+          "subtotal_amount": "195.00",
+          "tax_amount": "19.50",
+          "discount_amount": "0.00",
+          "grand_total_amount": "214.50",
+          "line_items": [
+            {
+              "line_number": 1,
+              "description": "Bulk Sensor",
+              "quantity": "4",
+              "unit_price": "50.00",
+              "discount_amount": "5.00",
+              "tax_rate": "0.10",
+              "tax_amount": "19.50",
+              "extended_total": "195.00",
+              "provenance": {}
+            }
+          ],
+          "provenance": {}
+        }
+      },
+      "policy_config": {
+        "tolerance_policy_ref": "TOL-STD-01",
+        "currency_precision_ref": "CUR-ISO-DEFAULT",
+        "approval_policy_ref": "APP-DEFAULT",
+        "line_tax_inclusion_mode": "NET_EXCLUDES_TAX",
+        "header_tax_basis": "POST_HEADER_DISCOUNT",
+        "validate_date_order": true,
+        "require_verified_provenance_for_financials": false
+      },
+      "trusted_context": {
+        "tax_applicability": "STANDARD",
+        "discount_status": "EXPLICITLY_NO_DISCOUNTS",
+        "discount_confirmation_source": "ERP-CONTRACT-NODISC"
+      },
+      "expected": {
+        "overall_status": "INVALID",
+        "is_financially_valid": false,
+        "non_monetary_checks_passed": null,
+        "eligible_for_auto_approval": false,
+        "requires_human_review": true,
+        "expected_fin_coverage_001": "VALID",
+        "required_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001",
+          "FIN-DISC-CTX-001"
+        ],
+        "executed_rule_ids": [
+          "FIN-EXT-001", "FIN-PARTIAL-001", "FIN-CUR-001", "FIN-TOL-001",
+          "FIN-NEG-001", "FIN-DISC-LINE-001", "FIN-DISC-HDR-001", "FIN-LTAX-001",
+          "FIN-LINE-001", "FIN-SUB-001", "FIN-TAX-001", "FIN-HDR-001",
+          "FIN-DISC-CTX-001"
+        ],
+        "skipped_rule_ids": [],
+        "skipped_rule_reasons": {},
+        "rule_outcomes": {
+          "FIN-DISC-CTX-001": "INVALID",
+          "FIN-DISC-LINE-001": "INVALID"
+        }
+      }
+    }
+  ]
+}
